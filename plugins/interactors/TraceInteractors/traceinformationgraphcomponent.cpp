@@ -223,7 +223,7 @@ bool TraceInformationGraphComponent::eventFilter(QObject *, QEvent *event) {
               tlpStringToQString(trace.getTransformationStrategyProperty()->getEdgeValue(e)));
         }
 
-        QToolTip::showText(mouseEvent->globalPos(), text, _glMainWidget);
+        QToolTip::showText(mouseEvent->globalPosition().toPoint(), text, _glMainWidget);
         acceptEvent = true;
       } else if (selectedEntity.getEntityType() == SelectedEntity::NODE_SELECTED) {
         node n = selectedEntity.getNode();
@@ -251,7 +251,7 @@ bool TraceInformationGraphComponent::eventFilter(QObject *, QEvent *event) {
             }
           }
         }
-        QToolTip::showText(mouseEvent->globalPos(), text, _glMainWidget);
+        QToolTip::showText(mouseEvent->globalPosition().toPoint(), text, _glMainWidget);
         acceptEvent = true;
       }
     } else {

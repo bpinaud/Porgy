@@ -474,29 +474,29 @@ void StrategyManagementWidget::_initConnections() {
   connect(ui->toolbar->_actionOpen, SIGNAL(triggered()), this, SLOT(open()));
   connect(ui->toolbar->_actionSave, SIGNAL(triggered()), this, SLOT(save()));
 
-  ui->toolbar->_menuNew->addAction(TulipFontIconEngine::pixmap(string("fas-file"),32),
-                                   "New strategy", this, SLOT(addNewStrategy()),
-                                   QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_N));
-  _actionDuplicate = ui->toolbar->_menuNew->addAction("Duplicate selected strategy", this,
-                                                      SLOT(duplicateSourceCode()),
-                                                      QKeySequence(Qt::CTRL | Qt::Key_D));
+  QAction *_actionNewStrategy = ui->toolbar->_menuNew->addAction(TulipFontIconEngine::pixmap(string("fas-file"),32),
+                                   "New strategy", QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_N));
+  connect(_actionNewStrategy, SIGNAL(triggered()), this, SLOT(addNewStrategy()));
+  _actionDuplicate = ui->toolbar->_menuNew->addAction("Duplicate selected strategy",                                                  QKeySequence(Qt::CTRL | Qt::Key_D));
+  connect(_actionDuplicate, SIGNAL(triggered()), this, SLOT(duplicateSourceCode()));
   _actionDuplicate->setEnabled(false);
   ui->toolbar->_toolButtonHelp->setEnabled(true);
 
-  ui->toolbar->_menuNew->addAction("New strategy from derivation tree", this,
-                                   SLOT(addStrategyFromSelectedElementsInTraceRoot()),
+  QAction *_actionNewStrategyFromDer = ui->toolbar->_menuNew->addAction("New strategy from derivation tree",
                                    QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_T));
-  ui->toolbar->_menuOpen->addAction(
-      TulipFontIconEngine::pixmap(string("fas-folder-open"),32), "Open a strategy",
-      this, SLOT(open()), QKeySequence(Qt::CTRL | Qt::Key_O));
-  ui->toolbar->_menuOpen->addAction("Open all strategies", this, SLOT(openAllStrategies()),
+  connect(_actionNewStrategyFromDer, SIGNAL(triggered()), this, SLOT(addStrategyFromSelectedElementsInTraceRoot()));
+  QAction *_actionOpenStrategy = ui->toolbar->_menuOpen->addAction(
+      TulipFontIconEngine::pixmap(string("fas-folder-open"),32), "Open a strategy", QKeySequence(Qt::CTRL | Qt::Key_O));
+  connect(_actionOpenStrategy, SIGNAL(triggered()), this, SLOT(open()));
+  QAction *_actionOpenAllStrategy=ui->toolbar->_menuOpen->addAction("Open all strategies",
                                     QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_O));
-  ui->toolbar->_menuSave->addAction(TulipFontIconEngine::pixmap(string("mdi-content-save"),32),
-                                    "Export selected strategy", this, SLOT(save()),
-                                    QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_S));
-  ui->toolbar->_menuSave->addAction("Export all strategies", this, SLOT(saveAllStrategies()),
+  connect(_actionOpenAllStrategy, SIGNAL(triggered()), this, SLOT(openAllStrategies()));
+  QAction *_actionExportStrategy = ui->toolbar->_menuSave->addAction(TulipFontIconEngine::pixmap(string("mdi-content-save"),32),
+                                    "Export selected strategy",QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_S));
+  connect(_actionExportStrategy, SIGNAL(triggered()), this, SLOT(save()));
+  QAction *_actionExportAllStrategy = ui->toolbar->_menuSave->addAction("Export all strategies",
                                     QKeySequence(Qt::CTRL | Qt::ALT | Qt::Key_A));
-
+  connect(_actionExportAllStrategy, SIGNAL(triggered()), this, SLOT(saveAllStrategies()));
   if (ui->listView->selectionModel()) {
     connect(ui->toolbar->_toolButtonClear, SIGNAL(triggered()), this, SLOT(clear()));
     connect(ui->toolbar->_toolButtonDelete, SIGNAL(triggered()), this, SLOT(deleteSourceCode()));

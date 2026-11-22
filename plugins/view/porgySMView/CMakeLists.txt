@@ -21,5 +21,5 @@ QTX_WRAP_UI(LIB_UI_SRCS ${LIB_UI})
 QTX_WRAP_CPP(LIB_MOC_SRCS ${LIB_MOC})
 
 ADD_LIBRARY(${PLUGIN_NAME}-${Tulip_VERSION} SHARED ${LIB_SRCS} ${LIB_MOC_SRCS} ${LIB_UI_SRCS})
-TARGET_LINK_LIBRARIES(${PLUGIN_NAME}-${Tulip_VERSION} PorgyIntermediateStatesStatic PorgyAbstractViewStatic PorgyAbstractTraceViewStatic PorgyStateManagerStatic ${PORGY_LIBS} ${TULIP_LIBRARIES} ${QT_LIBRARIES} ${OPENGL_gl_LIBRARY})
+TARGET_LINK_LIBRARIES(${PLUGIN_NAME}-${Tulip_VERSION} PorgyIntermediateStatesStatic PorgyAbstractViewStatic PorgyAbstractTraceViewStatic PorgyStateManagerStatic ${PORGY_LIBS} ${LibTulipCoreName} ${LibTulipOglName} ${LibTulipGUIName} ${QT_LIBRARIES} ${OPENGL_gl_LIBRARY})
 INSTALL(TARGETS ${PLUGIN_NAME}-${Tulip_VERSION} DESTINATION ${TulipViewPluginsInstallDir} COMPONENT Porgy)

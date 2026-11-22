@@ -25,9 +25,16 @@ SortFilterProxyModel::SortFilterProxyModel(QObject *parent)
 void SortFilterProxyModel::setFilterOrder(FilteringOrder order) {
   // If the filtering order is the same don't update the data
   if (order != _filteringOrder) {
+#if (QT_VERSION >= QT_VERSION_CHECK(6,10,0))
+    beginFilterChange();
+#endif
     _filteringOrder = order;
     // Need to perform a new filtering
+#if (QT_VERSION >= QT_VERSION_CHECK(6,10,0))
+    endFilterChange();
+#else
     invalidateFilter();
+#endif
   }
 }
 

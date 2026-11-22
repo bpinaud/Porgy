@@ -1,13 +1,6 @@
 project(Porgy VERSION 3.2)
 SET(CMAKE_MODULE_PATH ${CMAKE_MODULE_PATH} ${CMAKE_SOURCE_DIR}/cmake)
 
-#Force the use of Qt6
-SET(TULIP_USE_QT6 ON CACHE BOOL "Use Qt6 instead of Qt5" FORCE)
-
-if(POLICY CMP0167)
-cmake_policy(SET CMP0167 OLD)
-endif()
-
 SET(TULIP_BINARIES_DIR ${TULIP_DIR}/bin)
 SET(PORGY_TULIP_SRC_DIR "/usr/src/tulip" CACHE PATH "Tulip sources tree is mandatory to compile Porgy. Set the path to the root directory of the Tulip sources.")
 
@@ -29,22 +22,20 @@ ENDIF(Boost_VERSION_STRING EQUAL "1.74.0" OR Boost_VERSION_STRING EQUAL "1.75.0"
 ## ========================================================
 ## Porgy flags, includes and libraries
 ## ========================================================
-IF(NOT MSVC) #visual studio does not recognize these options
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wunused -Wno-long-long -Wold-style-cast")
-   IF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-    SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wa,-mbig-obj")
-   ENDIF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-   IF(NOT APPLE)
-     SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pedantic")
-   ENDIF(NOT APPLE)
-ENDIF(NOT MSVC)
+SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wunused -Wno-long-long -Wold-style-cast")
+IF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wa,-mbig-obj")
+ENDIF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+IF(NOT APPLE)
+   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pedantic")
+ENDIF(NOT APPLE)
 IF(UNIX)
-SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
+   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
 ENDIF(UNIX)
 
 SET(PORTGRAPH_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/portgraph/include ${CMAKE_CURRENT_BINARY_DIR}/portgraph/include)
-SET(PORTGRAPH_LIB PortGraph-${TULIP_MM_VERSION})
-SET(PORTGRAPH_LIBS ${PORTGRAPH_LIB} ${TULIP_LIBRARIES})
+SET(PORTGRAPH_LIB PortGraph-${TulipMMVersion})
+SET(PORTGRAPH_LIBS ${PORTGRAPH_LIB} ${LibTulipCoreName} ${LibTulipOglName} ${LibTulipGUIName})
 
 ## ========================================================
 ## Porgy options
@@ -66,8 +57,8 @@ SET(PorgyCoreInclude ${CMAKE_CURRENT_SOURCE_DIR}/portgraph/include/)
 SET(PorgyCoreBuildInclude ${CMAKE_CURRENT_BINARY_DIR}/portgraph/include/)
 
 SET(PORGY_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/porgy-qt/include ${CMAKE_CURRENT_BINARY_DIR}/porgy-qt ${PORTGRAPH_INCLUDE_DIR})
-SET(PORGY_LIB PorgyQt-${TULIP_MM_VERSION})
-SET(PORGY_LIBS ${PORGY_LIB} ${PORTGRAPH_LIB} ${TULIP_LIBRARIES})
+SET(PORGY_LIB PorgyQt-${TulipMMVersion})
+SET(PORGY_LIBS ${PORGY_LIB} ${PORTGRAPH_LIB} ${LibTulipCoreName} ${LibTulipOglName} ${LibTulipGUIName})
 QTX_SET_INCLUDES_AND_DEFINITIONS()
 
 add_subdirectory(porgy-qt)

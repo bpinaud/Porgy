@@ -203,9 +203,9 @@ QMimeData *StrategyManager::mimeData(const QModelIndexList &indexes) const {
 QString StrategyManager::expandStrategyCode(QString strategy, StrategyErrors &error) const {
     QRegularExpression rx(PorgyConstants::STRAT_MACRO_REGEXP);
     QRegularExpressionMatch m = rx.match(strategy);
-    unsigned count(0);
+    // unsigned count(0);
     while (m.hasMatch()) {
-        count++;
+        // count++;
         //too many nested levels of macro expansion. Probably a circular call.
         //FIXME: this test is not correct. It should be possible to use more than 10 macro calls.
 //        if(count==10) {
