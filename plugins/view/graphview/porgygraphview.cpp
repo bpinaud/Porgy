@@ -341,7 +341,7 @@ vector<BooleanProperty *> PorgyGraphView::availableSelectionProperties() {
 PLUGIN(PorgyGraphView)
 
 INTERACTORPLUGINVIEWEXTENSIONWITHPRIORITY(GraphViewNavigation, "GraphViewNavigation",
-                                          "InteractorNavigation", PorgyConstants::GRAPH_VIEW_NAME,
+                                          "InteractorViewExplorer", PorgyConstants::GRAPH_VIEW_NAME,
                                           "Tulip Team", "21/11/2008", "Navigate", "1.0",
                                           StandardInteractorPriority::Navigation)
 INTERACTORPLUGINVIEWEXTENSIONWITHPRIORITY(GraphViewMagnifyingGlass, "GraphViewMagnifyingGlass",

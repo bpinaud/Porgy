@@ -346,7 +346,7 @@ void PorgySMView::updateIntermediateStates() {
 PLUGIN(PorgySMView)
 
 INTERACTORPLUGINVIEWEXTENSIONWITHPRIORITY(SMViewNavigation, "SMViewNavigation",
-                                          "InteractorNavigation",
+                                          "InteractorViewExplorer",
                                           PorgyConstants::SMALL_MULTIPLE_VIEW_NAME, "Tulip Team",
                                           "21/11/2008", "Navigate", "1.0",
                                           StandardInteractorPriority::Navigation)

@@ -421,7 +421,7 @@ void PorgyAnimationTraceView::updateIntermediateStates() {
 PLUGIN(PorgyAnimationTraceView)
 
 INTERACTORPLUGINVIEWEXTENSIONWITHPRIORITY(AnimViewNavigation, "AnimViewNavigation",
-                                          "InteractorNavigation",
+                                          "InteractorViewExplorer",
                                           PorgyConstants::ANIMATION_VIEW_NAME, "Tulip Team",
                                           "21/11/2008", "Navigate", "1.0",
                                           StandardInteractorPriority::Navigation)
