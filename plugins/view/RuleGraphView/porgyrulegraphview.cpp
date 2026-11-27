@@ -352,10 +352,6 @@ void PorgyRuleGraphView::ViewArrows(bool state) {
 
 PLUGIN(PorgyRuleGraphView)
 
-INTERACTORPLUGINVIEWEXTENSIONWITHPRIORITY(RuleViewNavigation, "RuleViewNavigation",
-                                          "InteractorViewExplorer", PorgyConstants::RULE_VIEW_NAME,
-                                          "Tulip Team", "21/11/2008", "Navigate", "1.0",
-                                          StandardInteractorPriority::Navigation)
 INTERACTORPLUGINVIEWEXTENSIONWITHPRIORITY(RuleViewMagnifyingGlass, "RuleViewMagnifyingGlass",
                                           "MouseMagnifyingGlassInteractor",
                                           PorgyConstants::RULE_VIEW_NAME, "Tulip Team",

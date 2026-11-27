@@ -44,7 +44,7 @@ static QIcon iconForType(QtMsgType type) {
   switch (type) {
   case QtDebugMsg:
   case QtInfoMsg:
-    px = TulipFontIconEngine::icon("fas-info-circle");
+    px = TulipFontIconEngine::icon("fas-circle-info");
     break;
 
   case QtWarningMsg:
@@ -53,7 +53,7 @@ static QIcon iconForType(QtMsgType type) {
 
   case QtCriticalMsg:
   case QtFatalMsg:
-    px = TulipFontIconEngine::icon("fas-minus-circle");
+    px = TulipFontIconEngine::icon("fas-circle-minus");
     break;
   }
 

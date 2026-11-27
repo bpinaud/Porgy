@@ -37,7 +37,7 @@ RuleAttributesWidget::RuleAttributesWidget(QWidget *parent)
   QStringList tmp = t.split(";");
   _ui->LayoutAlgoCombo->addItems(tmp);
 
-  connect(_ui->LayoutAlgoCombo, SIGNAL(currentIndexChanged(const QString &)), this,
+  connect(_ui->LayoutAlgoCombo, SIGNAL(currentTextChanged(const QString &)), this,
           SLOT(setLayoutAlgorithmAttribute(const QString &)));
   connect(_ui->EdgeOrientationCheckbox, SIGNAL(toggled(bool)), this,
           SLOT(setEdgeOrientationAttribute(bool)));
