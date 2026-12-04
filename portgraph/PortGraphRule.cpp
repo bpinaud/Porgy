@@ -71,39 +71,47 @@ PortGraphRule::extractLHSRHS(Graph *g, PluginProgress *pp, string &errMsg) {
   PortGraphRuleDecorator dec(g);
   IntegerProperty *side = dec.getSideProperty();
   DataSet parameters;
-  parameters.set("Property", side);
+  parameters.set("property", side);
   StringCollection elementTypes("nodes;edges;");
   elementTypes.setCurrent("nodes");
-  parameters.set("Type", elementTypes);
-  parameters.set("Connected", false);
-  if (!g->applyAlgorithm("Equal Value", errMsg, &parameters, pp))
+  parameters.set("type", elementTypes);
+  parameters.set("connected", false);
+  if (!g->applyAlgorithm("Equal Value", errMsg, &parameters, pp)) {
+    tlp::warning() << "Cannot extract LHS/RHS of the rule" << std::endl;
     return make_tuple<Graph *, Graph *, Graph *>(nullptr, nullptr, nullptr);
+  }
   Graph *rhs = nullptr, *lhs = nullptr;
   for (Graph *sg : g->subGraphs()) {
     stringstream sstr; // use the code from EqualValueClustering.cpp to build graph name
     sstr << PorgyConstants::RULE_SIDE << ": ";
     sstr.width(8);
     sstr << PorgyConstants::SIDE_RIGHT;
-    if (sg->getName() == sstr.str())
+    if (sg->getName() == sstr.str()) {
       rhs = sg;
+    }
     sstr.str(string());
     sstr.clear();
     sstr << PorgyConstants::RULE_SIDE << ": ";
     sstr.width(8);
     sstr << PorgyConstants::SIDE_LEFT;
-    if (sg->getName() == sstr.str())
+    if (sg->getName() == sstr.str()) {
       lhs = sg;
+    }
   }
-  if (lhs == nullptr) // useful when using the stop/cancel buttons
+  if (lhs == nullptr) { // useful when using the stop/cancel buttons
+    tlp::warning() << "Cannot extract LHS of the rule" << std::endl;
     return make_tuple<Graph *, Graph *, Graph *>(nullptr, nullptr, nullptr);
+  }
   // Do it again on lhs to check for anti-edge
   IntegerProperty *type = dec.getTypeProperty();
-  parameters.set("Property", type);
+  parameters.set("property", type);
   elementTypes.setCurrent("edges");
-  parameters.set("Type", elementTypes);
+  parameters.set("type", elementTypes);
   Graph *lhs_anti = nullptr;
-  if (!lhs->applyAlgorithm("Equal Value", errMsg, &parameters, pp))
+  if (!lhs->applyAlgorithm("Equal Value", errMsg, &parameters, pp)) {
+    tlp::warning() << "Cannot extract lhs_anti from LHS" << std::endl;
     return make_tuple<Graph *, Graph *, Graph *>(nullptr, nullptr, nullptr);
+  }
   for (Graph *sg : lhs->subGraphs()) {
     stringstream sstr; // use the code from EqualValueClustering.cpp to build graph name
     sstr << PorgyConstants::PORTNODE_TYPE << ": ";

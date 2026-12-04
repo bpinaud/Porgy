@@ -61,10 +61,8 @@ void Bridge::resizeCenter(SizeProperty *nodeSize, LayoutProperty *) const {
 
 void Bridge::update() {
   Graph *g(getParentPortGraph().getGraph());
-  g->getProperty<IntegerProperty>("viewShape")
-      ->setNodeValue(centerNode, PorgyConstants::BRIDGE_CENTER_SHAPE);
+  g->getProperty<IntegerProperty>("viewShape")->setNodeValue(centerNode, PorgyConstants::BRIDGE_CENTER_SHAPE);
   g->getProperty<StringProperty>("viewIcon")->setNodeValue(centerNode, CENTER_ICON);
-  std::cout << "name: " << g->getName() << std::endl;
   g->getProperty<StringProperty>("viewLabel")->setNodeValue(centerNode, "");
 }
 

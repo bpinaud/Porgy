@@ -11,27 +11,24 @@ IF(PORGY_RULE_DEBUG_MESSAGES)
   ADD_DEFINITIONS(-DPORGY_RULE_DEBUG_MESSAGES)
 ENDIF(PORGY_RULE_DEBUG_MESSAGES)
 
-ADD_DEFINITIONS(-DBOOST_ALL_NO_LIB)
-FIND_PACKAGE( Boost 1.60 REQUIRED)
-
-IF(Boost_VERSION_STRING VERSION_EQUAL "1.74.0" OR Boost_VERSION_STRING VERSION_EQUAL "1.75.0")
-    message(FATAL_ERROR "Boost ${Boost_VERSION_STRING} detected. Boost versions 1.74 and 1.75 have a bug in spirit. They cannot be used")
-ENDIF(Boost_VERSION_STRING VERSION_EQUAL "1.74.0" OR Boost_VERSION_STRING VERSION_EQUAL "1.75.0")
+# IF(Boost_VERSION_STRING VERSION_EQUAL "1.74.0" OR Boost_VERSION_STRING VERSION_EQUAL "1.75.0")
+#     message(FATAL_ERROR "Boost ${Boost_VERSION_STRING} detected. Boost versions 1.74 and 1.75 have a bug in spirit. They cannot be used")
+# ENDIF(Boost_VERSION_STRING VERSION_EQUAL "1.74.0" OR Boost_VERSION_STRING VERSION_EQUAL "1.75.0")
 
 
 ## ========================================================
 ## Porgy flags, includes and libraries
 ## ========================================================
-SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wunused -Wno-long-long -Wold-style-cast")
-IF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wa,-mbig-obj")
-ENDIF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
-IF(NOT APPLE)
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pedantic")
-ENDIF(NOT APPLE)
-IF(UNIX)
-   SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
-ENDIF(UNIX)
+# SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wall -Wextra -Wunused -Wno-long-long -Wold-style-cast")
+# IF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+#    SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Wa,-mbig-obj")
+# ENDIF(WIN32 AND "${CMAKE_BUILD_TYPE}" STREQUAL "Debug")
+# IF(NOT APPLE)
+#    SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -pedantic")
+# ENDIF(NOT APPLE)
+ IF(UNIX)
+    SET(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -fPIC")
+ ENDIF(UNIX)
 
 SET(PORTGRAPH_INCLUDE_DIR ${CMAKE_CURRENT_SOURCE_DIR}/portgraph/include ${CMAKE_CURRENT_BINARY_DIR}/portgraph/include)
 SET(PORTGRAPH_LIB PortGraph-${TulipMMVersion})
@@ -65,4 +62,7 @@ add_subdirectory(porgy-qt)
 add_subdirectory(plugins/interactors)
 add_subdirectory(plugins/perspective)
 add_subdirectory(plugins/view)
+
+# ADD_DEFINITIONS(-DBOOST_ALL_NO_LIB)
+FIND_PACKAGE( Boost 1.76 REQUIRED)
 add_subdirectory(plugins/general/Strategy-spirit)

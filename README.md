@@ -1,5 +1,3 @@
-# THIS PROJECT IS NO LONGER ACTIVELY MAINTAINED. HOWEVER, I AM CURRENTLY PORTING IT TO TULIP RELEASE V6.0.1. #
-
 # PORTING TO TULIP 6. WORK IN PROGRESS #
 
 # Porgy
@@ -23,9 +21,9 @@ List of dependencies
 ====================
 - Tulip >= 6.0.1 source code (see https://tulip.labri.fr) and its dependencies:
   - C++17 compiler
-  - Qt >= 6.5
-  - cmake >= 3.25
-- Boost >= 1.60 (except Boost 1.74 and 1.75) (see http://www.boost.org/)
+  - Qt >= 6.8
+  - cmake >= 3.30
+- Boost >= 1.76 
   
 Compilation instructions
 =========================
@@ -43,5 +41,4 @@ Porgy has to be built along with Tulip.
 
 5. To install use `make install` or `ninja install`.
 
-6. To execute Porgy just launch tulip with the `tulip` command and choose the
-Porgy perspective or use from a command line `tulip -p Porgy`.
+6. To execute Porgy just launch tulip from a terminal with  `tulip -p Porgy`.

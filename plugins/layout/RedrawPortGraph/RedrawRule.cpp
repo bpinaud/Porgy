@@ -250,9 +250,10 @@ public:
                     PorgyConstants::CATEGORY_NAME)
 
   RedrawRule(const tlp::PluginContext *context) : LayoutAlgorithm(context), _dec(nullptr) {
-    addDependency("FM^3 (OGDF)", "1.2");
-    addDependency("Connected Components Packing", "1.0");
-    addDependency("Fast Overlap Removal", "1.3");
+    addDependency("FM^3 (OGDF)", "1.5");
+    addDependency("Connected Components Packing", "1.1");
+    addDependency("Fast Overlap Removal", "1.4");
+    addDependency("Equal Value", "1.2");
 
     addInOutParameter<SizeProperty>("node size", paramHelp[0], "viewSize");
     addInOutParameter<ColorProperty>("Color", paramHelp[1], "viewColor");
@@ -283,8 +284,9 @@ public:
     // no RHS. Do a layout of LHS
     else if (get<0>(lhs_rhs) != nullptr) {
       drawSide(get<0>(lhs_rhs));
-    } else // nothing to do
+    } else {      // nothing to do
       return true;
+    }
 
     PortGraphRule::cleanLHSRHS(sub);
     removeAbstractGraph(sub);
